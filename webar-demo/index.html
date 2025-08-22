@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WebAR Demo — Галерея мебели</title>
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <style>
+    body { margin:0; font-family: sans-serif; background:#0b0f17; color:#fff; }
+    .wrap { max-width:1100px; margin:0 auto; padding:20px; }
+    header { font-size:1.4rem; font-weight:bold; margin-bottom:12px; }
+    .gallery { display:flex; gap:12px; margin-bottom:12px; }
+    .thumb { cursor:pointer; width:120px; text-align:center; }
+    .thumb img { width:100%; border-radius:12px; border:2px solid transparent; transition:all .2s ease; }
+    .thumb img:hover { border-color:#7cd4fd; transform:scale(1.05); }
+    .thumb span { display:block; margin-top:6px; font-size:.9rem; color:#9aa3b2; }
+    model-viewer { width:100%; height:70vh; border-radius:16px; background:#121826; }
+    .btn-ar { appearance:none; cursor:pointer; border:0; padding:10px 14px; border-radius:12px; background:#7cd4fd; color:#07131b; font-weight:600; margin:4px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>WebAR Demo · Галерея мебели</header>
+
+    <div class="gallery">
+      <div class="thumb" onclick="loadModel('models/armchair.glb','models/armchair.usdz','Кресло')">
+        <img src="images/armchair.jpg" alt="Кресло превью">
+        <span>Кресло</span>
+      </div>
+      <div class="thumb" onclick="loadModel('models/table.glb','models/table.usdz','Стол')">
+        <img src="images/table.jpg" alt="Стол превью">
+        <span>Стол</span>
+      </div>
+      <div class="thumb" onclick="loadModel('models/sofa.glb','models/sofa.usdz','Диван')">
+        <img src="images/sofa.jpg" alt="Диван превью">
+        <span>Диван</span>
+      </div>
+    </div>
+
+    <model-viewer id="viewer"
+      src="models/armchair.glb"
+      ios-src="models/armchair.usdz"
+      alt="Кресло"
+      ar ar-modes="quick-look scene-viewer webxr"
+      camera-controls
+      auto-rotate>
+      <button class="btn-ar" slot="ar-button">Показать в комнате (AR)</button>
+    </model-viewer>
+  </div>
+
+  <script>
+    function loadModel(src, iosSrc, title) {
+      const viewer = document.getElementById('viewer');
+      viewer.src = src;
+      viewer.setAttribute('ios-src', iosSrc);
+      viewer.alt = title;
+    }
+  </script>
+</body>
+</html>
